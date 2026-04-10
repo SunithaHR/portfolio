@@ -1,9 +1,9 @@
 // src/App.jsx
 import { useEffect, useRef, useState } from 'react';
-import { 
-  Code, 
-  Sparkles, 
-  Zap, 
+import {
+  Code,
+  Sparkles,
+  Zap,
   Rocket,
   Star,
   ArrowRight,
@@ -56,7 +56,7 @@ function App() {
     if (currentTextIndex < texts.length) {
       const currentText = texts[currentTextIndex];
       let i = 0;
-      
+
       const typingInterval = setInterval(() => {
         if (i <= currentText.length) {
           setTypedText(currentText.substring(0, i));
@@ -92,7 +92,7 @@ function App() {
       sparkle.style.top = `${y}px`;
       sparkle.style.animation = `sparkleEffect 1s ease-out forwards`;
       document.body.appendChild(sparkle);
-      
+
       setTimeout(() => sparkle.remove(), 1000);
     };
 
@@ -114,7 +114,7 @@ function App() {
           if (entry.isIntersecting) {
             const sectionId = entry.target.id;
             setActiveSection(sectionId);
-            
+
             // Add entrance animation
             entry.target.classList.add('section-entrance');
           }
@@ -171,40 +171,36 @@ function App() {
           const x = radius * Math.cos(angle * Math.PI / 180);
           const y = radius * Math.sin(angle * Math.PI / 180);
           const isActive = activeOrbit === index;
-          
+
           return (
             <div
               key={tech.name}
-              className={`absolute left-1/2 top-1/2 transition-all duration-1000 ${
-                isActive ? 'z-20' : 'z-10'
-              }`}
+              className={`absolute left-1/2 top-1/2 transition-all duration-1000 ${isActive ? 'z-20' : 'z-10'
+                }`}
               style={{
                 transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
               }}
               onClick={() => setActiveOrbit(index)}
             >
-              <div className={`relative group cursor-pointer transform transition-all duration-500 ${
-                isActive ? 'scale-125' : 'scale-100'
-              } ${tech.color}`}>
+              <div className={`relative group cursor-pointer transform transition-all duration-500 ${isActive ? 'scale-125' : 'scale-100'
+                } ${tech.color}`}>
                 {/* Trail effect for active orbit */}
                 {isActive && (
                   <div className="absolute -inset-4 bg-gradient-to-r from-cyan-500/10 to-blue-500/10 rounded-full blur-sm animate-pulse"></div>
                 )}
-                
-                <div className={`relative w-14 h-14 bg-gray-900/80 backdrop-blur-sm rounded-full flex items-center justify-center border-2 transition-all duration-300 shadow-lg ${
-                  isActive 
-                    ? 'border-cyan-500 shadow-cyan-500/50' 
+
+                <div className={`relative w-14 h-14 bg-gray-900/80 backdrop-blur-sm rounded-full flex items-center justify-center border-2 transition-all duration-300 shadow-lg ${isActive
+                    ? 'border-cyan-500 shadow-cyan-500/50'
                     : 'border-gray-700 group-hover:border-cyan-300'
-                }`}>
+                  }`}>
                   {tech.icon}
                   {isActive && (
                     <div className="absolute -top-1 -right-1 w-3 h-3 bg-cyan-500 rounded-full animate-ping"></div>
                   )}
                 </div>
-                
-                <div className={`absolute -bottom-12 left-1/2 transform -translate-x-1/2 transition-all duration-300 ${
-                  isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
-                }`}>
+
+                <div className={`absolute -bottom-12 left-1/2 transform -translate-x-1/2 transition-all duration-300 ${isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-0'
+                  }`}>
                   <div className="bg-gray-900/90 backdrop-blur-sm text-white px-3 py-2 rounded-lg text-sm font-medium whitespace-nowrap border border-cyan-500/30 shadow-lg">
                     {tech.name}
                     <div className="absolute -top-1 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-cyan-500 rotate-45"></div>
@@ -214,7 +210,7 @@ function App() {
             </div>
           );
         })}
-        
+
         {/* Sun at center */}
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="relative w-24 h-24">
@@ -234,11 +230,10 @@ function App() {
             <button
               key={index}
               onClick={() => setActiveOrbit(index)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                activeOrbit === index 
-                  ? 'bg-cyan-500 scale-125' 
+              className={`w-2 h-2 rounded-full transition-all duration-300 ${activeOrbit === index
+                  ? 'bg-cyan-500 scale-125'
                   : 'bg-gray-600 hover:bg-gray-400'
-              }`}
+                }`}
               aria-label={`Select orbit ${index + 1}`}
             />
           ))}
@@ -265,7 +260,7 @@ function App() {
             style={{ animationDelay: `${index * 200}ms` }}
           >
             <div className={`absolute inset-0 bg-gradient-to-r ${stat.color} rounded-2xl blur opacity-0 group-hover:opacity-30 transition-opacity duration-500`}></div>
-            
+
             <div className="relative bg-gray-900/70 backdrop-blur-sm rounded-2xl p-8 border border-gray-700 hover:border-cyan-500/50 transition-all duration-500 group-hover:scale-105">
               <div className="relative mb-6">
                 <div className={`absolute inset-0 bg-gradient-to-r ${stat.color} rounded-xl blur opacity-20`}></div>
@@ -273,7 +268,7 @@ function App() {
                   {stat.icon}
                 </div>
               </div>
-              
+
               <div className="text-center">
                 <div className="text-4xl font-bold mb-2 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent group-hover:scale-110 transition-transform inline-block">
                   {stat.value}
@@ -295,29 +290,36 @@ function App() {
       className="group relative"
     >
       <div className={`absolute inset-0 bg-gradient-to-r ${project.color} rounded-3xl blur opacity-0 group-hover:opacity-20 transition-opacity duration-700`}></div>
-      
+
       <div className="relative bg-gradient-to-br from-gray-900/80 via-gray-900/60 to-gray-800/80 backdrop-blur-sm rounded-3xl border border-gray-700 overflow-hidden group-hover:border-cyan-500/50 transition-all duration-700 hover:scale-[1.03] h-full transform">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-cyan-500 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
-        
+
         <div className="p-8 h-full flex flex-col">
           <div className="flex items-start justify-between mb-8">
             <div>
               <div className={`text-sm bg-gradient-to-r ${project.color} bg-clip-text text-transparent font-medium mb-3`}>
                 {project.category}
               </div>
-              <h3 className="text-2xl font-bold mb-4 group-hover:text-cyan-300 transition-colors duration-300">
-                {project.title}
-              </h3>
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="no-underline"
+              >
+                <h3 className="text-2xl font-bold mb-4 group-hover:text-cyan-300 transition-colors duration-300">
+                  {project.title}
+                </h3>
+              </a>
             </div>
             <div className={`relative w-14 h-14 rounded-xl bg-gradient-to-r ${project.color} flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-500`}>
               {project.icon}
             </div>
           </div>
-          
+
           <p className="text-gray-300 mb-8 leading-relaxed flex-grow group-hover:text-gray-200 transition-colors">
             {project.description}
           </p>
-          
+
           <div className="mb-8">
             <h4 className="font-medium mb-4 text-gray-400 flex items-center group-hover:text-cyan-400 transition-colors">
               <Star className="w-4 h-4 mr-2" />
@@ -325,8 +327,8 @@ function App() {
             </h4>
             <ul className="space-y-3">
               {project.features.map((feature, idx) => (
-                <li 
-                  key={idx} 
+                <li
+                  key={idx}
                   className="flex items-center text-sm text-gray-300 group-hover:text-gray-200 transition-colors transform group-hover:translate-x-2 transition-transform duration-300"
                 >
                   <div className="w-2 h-2 bg-gradient-to-r from-cyan-400 to-blue-400 rounded-full mr-3"></div>
@@ -335,10 +337,10 @@ function App() {
               ))}
             </ul>
           </div>
-          
+
           <div className="flex flex-wrap gap-3 mt-auto">
             {project.tech.map((tech, idx) => (
-              <span 
+              <span
                 key={idx}
                 className="px-4 py-2 bg-gray-800/60 text-gray-300 rounded-full text-sm hover:bg-gray-800 hover:text-white transition-all duration-300 transform hover:scale-105 backdrop-blur-sm"
               >
@@ -352,15 +354,7 @@ function App() {
   );
 
   const projects = [
-    {
-      title: "E-Commerce Platform",
-      description: "Full-featured online shopping platform with real-time inventory, payment processing, and admin dashboard.",
-      tech: ["React", "Node.js", "MongoDB", "Stripe", "Redis"],
-      features: ["Real-time updates", "Payment integration", "Admin dashboard", "Inventory management"],
-      color: "from-cyan-500 to-blue-500",
-      icon: <ShoppingBag className="w-6 h-6" />,
-      category: "Full Stack"
-    },
+
     {
       title: "Task Management App",
       description: "Collaborative task management application with real-time updates, notifications, and team collaboration.",
@@ -368,17 +362,37 @@ function App() {
       features: ["Real-time collaboration", "Team management", "Notifications", "Analytics"],
       color: "from-purple-500 to-pink-500",
       icon: <CheckSquare className="w-6 h-6" />,
-      category: "Web Application"
+      category: "Web Application",
+      link: "https://task-management-dun-tau.vercel.app/login"
+
     },
-    {
-      title: "Weather Dashboard",
-      description: "Real-time weather monitoring dashboard with interactive maps, forecasts, and historical data analysis.",
-      tech: ["React", "D3.js", "Weather API", "Chart.js"],
-      features: ["Real-time data", "Interactive maps", "Forecast charts", "Location tracking"],
-      color: "from-orange-500 to-yellow-500",
-      icon: <BarChart className="w-6 h-6" />,
-      category: "Data Visualization"
-    },
+  {
+  title: "QuickBite – Food Ordering App",
+  description: "A full-stack food ordering web application with user authentication, dynamic cart, order placement, and real-time order management.",
+  tech: ["React.js", "Node.js", "Express.js", "MongoDB Atlas", "Tailwind CSS"],
+  features: [
+    "User authentication",
+    "Add to cart & dynamic pricing",
+    "Order placement & history",
+    "REST API integration",
+    "Responsive UI",
+    "Order confirmation animations"
+  ],
+  color: "from-orange-500 to-red-500",
+  icon: <BarChart className="w-6 h-6" />,
+  category: "Full Stack",
+  link: "https://quickbite-wine.vercel.app/"
+},
+    // {
+    //   title: "E-Commerce Platform",
+    //   description: "Full-featured online shopping platform with real-time inventory, payment processing, and admin dashboard.",
+    //   tech: ["React", "Node.js", "MongoDB", "Stripe", "Redis"],
+    //   features: ["Real-time updates", "Payment integration", "Admin dashboard", "Inventory management"],
+    //   color: "from-cyan-500 to-blue-500",
+    //   icon: <ShoppingBag className="w-6 h-6" />,
+    //   category: "Full Stack",
+    //   link: ""
+    // },
   ];
 
   return (
@@ -387,7 +401,7 @@ function App() {
       <div className="fixed inset-0 z-0">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-900/20 via-purple-900/10 to-blue-900/20"></div>
         <div className="absolute inset-0 bg-grid-white/[0.02] bg-[size:50px_50px]"></div>
-        
+
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl animate-float"></div>
         <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-float-reverse"></div>
       </div>
@@ -429,11 +443,10 @@ function App() {
                 <a
                   key={item}
                   href={`#${item}`}
-                  className={`relative group font-medium px-4 py-2 rounded-lg transition-all duration-300 ${
-                    activeSection === item 
-                      ? 'text-cyan-400 bg-gray-800/50' 
+                  className={`relative group font-medium px-4 py-2 rounded-lg transition-all duration-300 ${activeSection === item
+                      ? 'text-cyan-400 bg-gray-800/50'
                       : 'text-gray-300 hover:text-white hover:bg-gray-800/30'
-                  }`}
+                    }`}
                 >
                   <span className="relative z-10 flex items-center space-x-2">
                     {activeSection === item && <Star className="w-3 h-3" />}
@@ -463,8 +476,8 @@ function App() {
       </nav>
 
       {/* Hero Section */}
-      <section 
-        id="home" 
+      <section
+        id="home"
         ref={(el) => sectionsRef.current[0] = el}
         className="relative min-h-screen flex items-center pt-32 pb-20"
       >
@@ -499,9 +512,9 @@ function App() {
               </div>
 
               <p className="text-xl text-gray-300 leading-relaxed">
-                I build <span className="text-cyan-400 font-semibold">modern web experiences</span> 
-                that <span className="text-blue-400 font-semibold">engage users</span> and 
-                <span className="text-purple-400 font-semibold"> bring ideas</span> to life. 
+                I build <span className="text-cyan-400 font-semibold">modern web experiences</span>
+                that <span className="text-blue-400 font-semibold">engage users</span> and
+                <span className="text-purple-400 font-semibold"> bring ideas</span> to life.
                 Every line of code is crafted with precision and care.
               </p>
 
@@ -543,13 +556,13 @@ function App() {
       </section>
 
       {/* Skills Section */}
-      <section 
-        id="skills" 
+      <section
+        id="skills"
         ref={(el) => sectionsRef.current[1] = el}
         className="py-32 relative"
       >
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-900/5 to-gray-950"></div>
-        
+
         <div className="container mx-auto px-6 relative z-10">
           <div className="text-center mb-20">
             <div className="inline-flex items-center space-x-2 bg-gray-900/50 backdrop-blur-sm px-6 py-3 rounded-full border border-gray-700 mb-8 animate-float-gentle">
@@ -613,7 +626,7 @@ function App() {
                 style={{ animationDelay: `${index * 150}ms` }}
               >
                 <div className={`absolute inset-0 bg-gradient-to-r ${category.color} rounded-3xl blur opacity-0 group-hover:opacity-20 transition-opacity duration-700`}></div>
-                
+
                 <div className="relative bg-gradient-to-br from-gray-900/70 to-gray-800/70 backdrop-blur-sm rounded-3xl border border-gray-700 p-8 hover:border-cyan-500/50 transition-all duration-500 hover:scale-[1.02] h-full">
                   <div className="relative mb-8">
                     <div className={`absolute inset-0 bg-gradient-to-r ${category.color} rounded-2xl blur opacity-20`}></div>
@@ -621,11 +634,11 @@ function App() {
                       {category.icon}
                     </div>
                   </div>
-                  
+
                   <h3 className="text-2xl font-bold mb-4 text-center group-hover:text-cyan-300 transition-colors">
                     {category.title}
                   </h3>
-                  
+
                   <div className="space-y-4">
                     {category.skills.map((skill, idx) => (
                       <div
@@ -647,13 +660,13 @@ function App() {
       </section>
 
       {/* Projects Section */}
-      <section 
-        id="projects" 
+      <section
+        id="projects"
         ref={(el) => sectionsRef.current[2] = el}
         className="py-32 relative"
       >
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-900/10 to-gray-950"></div>
-        
+
         <div className="container mx-auto px-6 relative z-10">
           <div className="text-center mb-20">
             <div className="inline-flex items-center space-x-2 bg-gray-900/50 backdrop-blur-sm px-6 py-3 rounded-full border border-gray-700 mb-8 animate-float-gentle">
@@ -681,13 +694,13 @@ function App() {
       </section>
 
       {/* Contact Section */}
-      <section 
-        id="contact" 
+      <section
+        id="contact"
         ref={(el) => sectionsRef.current[3] = el}
         className="py-32 relative"
       >
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-purple-900/15 to-gray-950"></div>
-        
+
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-20">
@@ -745,7 +758,7 @@ function App() {
                   style={{ animationDelay: contact.delay }}
                 >
                   <div className={`absolute inset-0 bg-gradient-to-r ${contact.color} rounded-3xl blur opacity-0 group-hover:opacity-20 transition-opacity duration-700`}></div>
-                  
+
                   <div className="relative bg-gradient-to-br from-gray-900/70 to-gray-800/70 backdrop-blur-sm rounded-3xl border border-gray-700 p-10 hover:border-cyan-500/50 transition-all duration-500 hover:scale-[1.05] h-full">
                     <div className="relative mb-8">
                       <div className={`absolute inset-0 bg-gradient-to-r ${contact.color} rounded-2xl blur opacity-20`}></div>
@@ -753,7 +766,7 @@ function App() {
                         <contact.icon className="w-10 h-10" />
                       </div>
                     </div>
-                    
+
                     <div className="text-center">
                       <div className="text-xl font-bold mb-3 group-hover:text-cyan-300 transition-colors">
                         {contact.title}
